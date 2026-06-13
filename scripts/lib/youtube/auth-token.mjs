@@ -48,6 +48,10 @@ async function refreshAccessToken(credentials, token, tokenPath) {
 
   const text = await response.text();
   const data = text ? JSON.parse(text) : {};
+  
+  if (!text) {
+    fail("Token refresh response was empty. This may indicate a network issue or an API problem.");
+  }
 
   if (!response.ok) {
     fail("Token refresh failed with " + response.status + ": " + text);
